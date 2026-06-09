@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>La Lumière GN — Entreprise BTP Guinée</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root {
+  --ink:       #1C1E21;
+  --ink2:      #2A2D32;
+  --ink3:      #383C42;
+  --amber:     #F5A623;
+  --amber-d:   #D4881A;
+  --orange:    #E07B2A;
+  --cream:     #F8F6F1;
+  --cream2:    #EFECE5;
+  --cream3:    #E4DFD4;
+  --stone:     #8A8880;
+  --white:     #FFFFFF;
+  --border:    rgba(28,30,33,0.1);
+  --border-l:  rgba(255,255,255,0.12);
+  --shadow:    0 2px 24px rgba(28,30,33,0.10);
+  --shadow-lg: 0 12px 60px rgba(28,30,33,0.18);
+  --r:         2px;
+  --ease:      cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--cream2); }
+::-webkit-scrollbar-thumb { background:var(--amber); border-radius:4px; }
+img { display:block; width:100%; height:100%; object-fit:cover; }
+
+/* ═══════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════ */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5%; height:72px;
+  background:rgba(248,246,241,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow 0.3s var(--ease), background 0.3s;
+}
+#nav.scrolled {
+  background:rgba(248,246,241,0.98);
+  box-shadow:var(--shadow);
+}
+.nav-logo { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
+.nav-logo-icon {
+  width:40px; height:40px;
+  background:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  border-radius:var(--r);
+  position:relative; overflow:hidden; flex-shrink:0;
+}
+.nav-logo-icon::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:4px;
+  background:var(--amber);
+}
+.nav-logo-icon svg { width:22px; height:22px; fill:var(--white); }
+.nav-logo-text { display:flex; flex-direction:column; line-height:1; }
+.nav-logo-main {
+  font-family:'Syne', sans-serif; font-weight:800;
+  font-size:1.1rem; color:var(--ink); letter-spacing:-0.01em;
+}
+.nav-logo-sub {
+  font-size:0.58rem; color:var(--amber-d); font-weight:600;
+  letter-spacing:0.2em; text-transform:uppercase; margin-top:2px;
+}
+.nav-links { display:flex; align-items:center; gap:2rem; list-style:none; }
+.nav-links a {
+  font-size:0.82rem; font-weight:500; color:var(--ink3);
+  text-decoration:none; letter-spacing:0.04em;
+  position:relative; transition:color 0.2s;
+}
+.nav-links a::after {
+  content:''; position:absolute; left:0; bottom:-2px;
+  width:0; height:1.5px; background:var(--amber);
+  transition:width 0.28s var(--ease);
+}
+.nav-links a:hover { color:var(--ink); }
+.nav-links a:hover::after { width:100%; }
+.nav-r { display:flex; align-items:center; gap:0.8rem; }
+.btn-cta {
+  background:var(--ink); color:var(--white);
+  padding:0.6rem 1.4rem; border-radius:var(--r);
+  font-family:'IBM Plex Sans', sans-serif;
+  font-size:0.8rem; font-weight:600; letter-spacing:0.05em;
+  border:none; cursor:pointer; transition:all 0.25s var(--ease);
+  text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;
+}
+.btn-cta:hover {
+  background:var(--amber-d);
+  transform:translateY(-1px);
+  box-shadow:0 6px 20px rgba(245,166,35,0.3);
+}
+.btn-cta.light {
+  background:var(--amber);
+  color:var(--ink);
+}
+.btn-cta.light:hover {
+  background:var(--amber-d);
+  color:var(--white);
+}
+.btn-outline {
+  background:transparent; color:var(--ink);
+  border:1.5px solid var(--ink); padding:0.6rem 1.4rem;
+  border-radius:var(--r); font-family:'IBM Plex Sans', sans-serif;
+  font-size:0.8rem; font-weight:600; letter-spacing:0.05em;
+  cursor:pointer; transition:all 0.25s var(--ease);
+  text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;
+}
+.btn-outline:hover { background:var(--ink); color:var(--white); }
+/* hamburger */
+.ham { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; background:none; border:none; }
+.ham span { display:block; width:22px; height:2px; background:var(--ink); transition:all 0.3s; border-radius:2px; }
+.ham.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity:0; }
+.ham.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+.mob-menu {
+  display:none; position:fixed; top:72px; left:0; right:0; z-index:800;
+  background:rgba(248,246,241,0.98); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  flex-direction:column; padding:1.5rem 5%; gap:0;
+}
+.mob-menu.open { display:flex; }
+.mob-menu a {
+  color:var(--ink); text-decoration:none; font-size:1rem;
+  font-weight:500; padding:1rem 0; border-bottom:1px solid var(--border);
+  transition:color 0.2s; letter-spacing:0.03em;
+}
+.mob-menu a:hover { color:var(--amber-d); }
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  min-height:100vh; display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-top:72px; overflow:hidden;
+}
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding:5rem 5% 5rem 6%;
+  background:var(--ink);
+  position:relative; overflow:hidden;
+}
+/* subtle construction-paper texture */
+.hero-left::before {
+  content:''; position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(
+      -45deg, transparent, transparent 30px,
+      rgba(245,166,35,0.03) 30px, rgba(245,166,35,0.03) 31px
+    );
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font-size:0.7rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--amber); margin-bottom:2rem; position:relative;
+}
+.hero-tag::before {
+  content:''; width:28px; height:2px; background:var(--amber); border-radius:2px;
+}
+.hero-h1 {
+  font-family:'Syne', sans-serif; font-weight:800;
+  font-size:clamp(2.8rem, 5vw, 4.2rem);
+  line-height:1.04; letter-spacing:-0.02em;
+  color:var(--white); margin-bottom:1.6rem; position:relative;
+}
+.hero-h1 em {
+  font-style:normal; color:var(--amber);
+  display:block;
+}
+.hero-body {
+  font-size:0.95rem; color:rgba(248,246,241,0.65);
+  line-height:1.78; max-width:400px; margin-bottom:2.5rem; position:relative;
+}
+.hero-btns { display:flex; gap:0.8rem; flex-wrap:wrap; position:relative; }
+.hero-proof {
+  display:flex; gap:2.5rem; margin-top:3.5rem;
+  padding-top:2.5rem; border-top:1px solid var(--border-l);
+  position:relative;
+}
+.proof-num {
+  font-family:'Syne', sans-serif; font-size:2rem; font-weight:800;
+  color:var(--amber); line-height:1;
+}
+.proof-label {
+  font-size:0.72rem; color:rgba(248,246,241,0.5);
+  text-transform:uppercase; letter-spacing:0.1em; margin-top:4px;
+}
+/* Right: mosaic of real BTP images */
+.hero-right {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:3px; background:var(--ink);
+}
+.hero-img { overflow:hidden; position:relative; }
+.hero-img img { transition:transform 0.7s var(--ease); }
+.hero-img:hover img { transform:scale(1.05); }
+.hero-img.tall { grid-row:span 2; }
+.hero-img-label {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:1rem; background:linear-gradient(transparent, rgba(28,30,33,0.8));
+  font-size:0.7rem; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.12em; color:rgba(255,255,255,0.9);
+}
+
+/* ═══════════════════════════════════════
+   TICKER
+═══════════════════════════════════════ */
+.ticker { background:var(--amber); overflow:hidden; padding:0.7rem 0; }
+.ticker-track { display:flex; animation:tick 28s linear infinite; width:max-content; }
+.ticker-item {
+  display:inline-flex; align-items:center; gap:0.8rem;
+  font-size:0.73rem; font-weight:700; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--ink); padding-right:3rem; white-space:nowrap;
+}
+.ticker-sep { width:5px; height:5px; border-radius:50%; background:rgba(28,30,33,0.35); }
+@keyframes tick { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+/* ═══════════════════════════════════════
+   SHARED SECTION STYLES
+═══════════════════════════════════════ */
+.sec { padding:90px 6%; }
+.sec-alt { background:var(--cream2); }
+.sec-dark { background:var(--ink); }
+.eyebrow {
+  font-size:0.7rem; font-weight:600; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--amber-d); margin-bottom:0.8rem;
+  display:flex; align-items:center; gap:0.6rem;
+}
+.eyebrow::before { content:''; width:24px; height:2px; background:var(--amber); border-radius:2px; }
+.eyebrow.light { color:var(--amber); }
+.eyebrow.light::before { background:var(--amber); }
+.sec-title {
+  font-family:'Syne', sans-serif; font-weight:800;
+  font-size:clamp(1.8rem,3.5vw,2.8rem); letter-spacing:-0.02em;
+  line-height:1.1; color:var(--ink); margin-bottom:1rem;
+}
+.sec-title.light { color:var(--white); }
+.sec-sub { font-size:0.9rem; color:var(--stone); line-height:1.75; max-width:480px; }
+.sec-sub.light { color:rgba(248,246,241,0.55); }
+.sec-head {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  margin-bottom:3.5rem; gap:2rem; flex-wrap:wrap;
+}
+
+/* ═══════════════════════════════════════
+   SERVICES (DOMAINES BTP)
+═══════════════════════════════════════ */
+#services .services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5px; background:var(--cream3);
+}
+.srv-card {
+  background:var(--white);
+  padding:2.2rem 1.8rem;
+  cursor:pointer;
+  transition:all 0.3s var(--ease);
+  position:relative; overflow:hidden;
+}
+.srv-card::after {
+  content:''; position:absolute; left:0; bottom:0; right:0; height:3px;
+  background:var(--amber); transform:scaleX(0); transform-origin:left;
+  transition:transform 0.32s var(--ease);
+}
+.srv-card:hover { background:var(--ink); }
+.srv-card:hover .srv-icon-wrap { background:var(--amber); }
+.srv-card:hover .srv-name { color:var(--white); }
+.srv-card:hover .srv-desc { color:rgba(248,246,241,0.55); }
+.srv-card:hover .srv-arrow { color:var(--amber); }
+.srv-card:hover::after { transform:scaleX(1); }
+.srv-card-img {
+  width:100%; height:160px; border-radius:var(--r);
+  overflow:hidden; margin-bottom:1.4rem;
+}
+.srv-card-img img { transition:transform 0.5s var(--ease); }
+.srv-card:hover .srv-card-img img { transform:scale(1.06); }
+.srv-icon-wrap {
+  width:44px; height:44px; background:var(--cream2);
+  border-radius:var(--r); display:flex; align-items:center;
+  justify-content:center; font-size:1.3rem; margin-bottom:1rem;
+  transition:background 0.3s;
+}
+.srv-name {
+  font-family:'Syne', sans-serif; font-weight:700;
+  font-size:1.05rem; color:var(--ink); margin-bottom:0.5rem;
+  transition:color 0.3s;
+}
+.srv-desc {
+  font-size:0.8rem; color:var(--stone); line-height:1.68;
+  margin-bottom:1rem; transition:color 0.3s;
+}
+.srv-arrow { font-size:0.8rem; color:var(--amber-d); font-weight:600; transition:color 0.3s; }
+
+/* ═══════════════════════════════════════
+   RÉALISATIONS (PORTFOLIO)
+═══════════════════════════════════════ */
+#realisations { background:var(--cream2); }
+.portfolio-grid {
+  display:grid;
+  grid-template-columns:repeat(12, 1fr);
+  grid-template-rows:auto;
+  gap:3px; background:var(--cream3);
+}
+.port-item {
+  overflow:hidden; position:relative; cursor:pointer;
+}
+.port-item:nth-child(1) { grid-column:span 7; height:380px; }
+.port-item:nth-child(2) { grid-column:span 5; height:380px; }
+.port-item:nth-child(3) { grid-column:span 4; height:280px; }
+.port-item:nth-child(4) { grid-column:span 4; height:280px; }
+.port-item:nth-child(5) { grid-column:span 4; height:280px; }
+.port-item img { transition:transform 0.6s var(--ease); }
+.port-item:hover img { transform:scale(1.06); }
+.port-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(28,30,33,0.88) 0%, transparent 55%);
+  opacity:0; transition:opacity 0.3s;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:1.5rem;
+}
+.port-item:hover .port-overlay { opacity:1; }
+.port-cat {
+  font-size:0.65rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.14em; color:var(--amber); margin-bottom:0.3rem;
+}
+.port-title { font-family:'Syne', sans-serif; font-size:1rem; font-weight:700; color:var(--white); }
+
+/* ═══════════════════════════════════════
+   CHIFFRES CLÉS (dark section)
+═══════════════════════════════════════ */
+#chiffres { background:var(--ink2); }
+.chiffres-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1.5px; background:var(--ink3);
+}
+.chiffre-card {
+  background:var(--ink2); padding:2.8rem 2rem;
+  border-bottom:3px solid transparent;
+  transition:all 0.3s var(--ease);
+}
+.chiffre-card:hover { background:var(--ink3); border-bottom-color:var(--amber); }
+.chiffre-num {
+  font-family:'Syne', sans-serif; font-size:3.5rem; font-weight:800;
+  color:var(--amber); line-height:1; margin-bottom:0.4rem;
+}
+.chiffre-label {
+  font-size:0.8rem; color:rgba(248,246,241,0.5);
+  text-transform:uppercase; letter-spacing:0.1em; line-height:1.5;
+}
+
+/* ═══════════════════════════════════════
+   POURQUOI NOUS
+═══════════════════════════════════════ */
+#pourquoi { background:var(--cream); }
+.pourquoi-layout {
+  display:grid; grid-template-columns:1.1fr 1fr; gap:5rem; align-items:center;
+}
+.pourquoi-img-col {
+  position:relative;
+}
+.pourquoi-img-main {
+  height:500px; border-radius:2px; overflow:hidden;
+  position:relative;
+}
+.pourquoi-img-badge {
+  position:absolute; bottom:-1.5rem; right:-1.5rem;
+  width:140px; height:140px;
+  background:var(--amber); border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:1rem;
+  box-shadow:0 8px 30px rgba(245,166,35,0.4);
+}
+.pourquoi-img-badge-num {
+  font-family:'Syne', sans-serif; font-size:2rem; font-weight:800;
+  color:var(--ink); line-height:1;
+}
+.pourquoi-img-badge-txt {
+  font-size:0.65rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.08em; color:var(--ink); margin-top:4px; line-height:1.3;
+}
+.avantages { display:flex; flex-direction:column; gap:1.5rem; margin-top:2rem; }
+.avantage {
+  display:flex; gap:1.2rem; align-items:flex-start;
+  padding:1.4rem; border:1px solid var(--border);
+  border-radius:var(--r); background:var(--white);
+  transition:all 0.28s var(--ease);
+}
+.avantage:hover { border-color:var(--amber); box-shadow:var(--shadow); transform:translateX(4px); }
+.avantage-icon {
+  width:44px; height:44px; flex-shrink:0; background:var(--cream2);
+  border-radius:var(--r); display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; transition:background 0.25s;
+}
+.avantage:hover .avantage-icon { background:var(--amber); }
+.avantage-title { font-family:'Syne', sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:0.25rem; }
+.avantage-text { font-size:0.8rem; color:var(--stone); line-height:1.65; }
+
+/* ═══════════════════════════════════════
+   MATÉRIAUX / PRODUITS
+═══════════════════════════════════════ */
+#materiaux { background:var(--ink); }
+.mat-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr));
+  gap:1.5px; background:var(--ink3);
+}
+.mat-card {
+  background:var(--ink2); padding:1.8rem 1.4rem;
+  transition:all 0.28s var(--ease); position:relative; overflow:hidden;
+  cursor:pointer;
+}
+.mat-card::before {
+  content:''; position:absolute; top:0; left:0; bottom:0; width:3px;
+  background:var(--amber); transform:scaleY(0); transform-origin:bottom;
+  transition:transform 0.3s var(--ease);
+}
+.mat-card:hover { background:var(--ink3); }
+.mat-card:hover::before { transform:scaleY(1); }
+.mat-card:hover .mat-emoji { transform:scale(1.1) rotate(-5deg); }
+.mat-emoji {
+  font-size:2.2rem; margin-bottom:1rem; display:block;
+  transition:transform 0.35s var(--ease);
+}
+.mat-name {
+  font-family:'Syne', sans-serif; font-weight:700; font-size:0.95rem;
+  color:var(--white); margin-bottom:0.4rem;
+}
+.mat-desc { font-size:0.75rem; color:rgba(248,246,241,0.45); line-height:1.6; }
+.mat-tag {
+  display:inline-block; margin-top:0.8rem; font-size:0.65rem; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--amber);
+  border:1px solid rgba(245,166,35,0.3); padding:0.15rem 0.55rem; border-radius:100px;
+}
+
+/* ═══════════════════════════════════════
+   TÉMOIGNAGES
+═══════════════════════════════════════ */
+#temoignages { background:var(--cream2); }
+.temo-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(290px,1fr));
+  gap:1.5px; background:var(--cream3);
+}
+.temo-card {
+  background:var(--white); padding:2.2rem;
+  transition:all 0.28s var(--ease);
+}
+.temo-card:hover { background:var(--ink); }
+.temo-card:hover .temo-text { color:rgba(248,246,241,0.7); }
+.temo-card:hover .temo-name { color:var(--white); }
+.temo-card:hover .temo-role { color:rgba(248,246,241,0.45); }
+.temo-card:hover .temo-service { color:var(--amber); border-color:rgba(245,166,35,0.4); }
+.temo-stars { color:var(--amber); font-size:0.85rem; margin-bottom:1rem; letter-spacing:0.05em; }
+.temo-text {
+  font-size:0.88rem; color:var(--ink3); line-height:1.78;
+  font-style:italic; margin-bottom:1.5rem; transition:color 0.3s;
+}
+.temo-author { display:flex; align-items:center; gap:0.9rem; }
+.temo-avatar {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--amber); display:flex; align-items:center;
+  justify-content:center; font-size:1.2rem; flex-shrink:0;
+}
+.temo-name { font-family:'Syne', sans-serif; font-weight:700; font-size:0.88rem; transition:color 0.3s; }
+.temo-role { font-size:0.72rem; color:var(--stone); margin-top:2px; transition:color 0.3s; }
+.temo-service {
+  display:inline-block; margin-top:4px; font-size:0.66rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.1em; color:var(--amber-d);
+  border:1px solid rgba(212,136,26,0.3); padding:0.1rem 0.5rem; border-radius:100px;
+  transition:color 0.3s, border-color 0.3s;
+}
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+#contact { background:var(--cream); }
+.contact-layout { display:grid; grid-template-columns:1fr 1.3fr; gap:5rem; align-items:start; }
+.cinfo-title { font-family:'Syne', sans-serif; font-weight:800; font-size:1.8rem; line-height:1.1; margin-bottom:1rem; }
+.cinfo-body { font-size:0.88rem; color:var(--stone); line-height:1.78; margin-bottom:2.5rem; }
+.citem { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.4rem; }
+.citem-icon {
+  width:42px; height:42px; flex-shrink:0; background:var(--cream2);
+  border:1px solid var(--border); border-radius:var(--r);
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+}
+.citem-label { font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--amber-d); margin-bottom:3px; }
+.citem-val { font-size:0.85rem; color:var(--ink); }
+.cform {
+  background:var(--white); border:1px solid var(--border);
+  border-radius:var(--r); padding:2.5rem; box-shadow:var(--shadow);
+}
+.fg { margin-bottom:1.2rem; }
+.fg label {
+  display:block; font-size:0.68rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.12em; color:var(--stone); margin-bottom:0.45rem;
+}
+.fg input, .fg textarea, .fg select {
+  width:100%; background:var(--cream); border:1.5px solid var(--border);
+  border-radius:var(--r); padding:0.78rem 1rem; font-family:'IBM Plex Sans', sans-serif;
+  font-size:0.88rem; color:var(--ink); outline:none; transition:border-color 0.22s;
+  appearance:none;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus { border-color:var(--amber); background:var(--white); }
+.fg textarea { resize:vertical; min-height:100px; }
+.fg-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer { background:var(--ink); padding:4.5rem 6% 2rem; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3.5rem; }
+.fbrand-logo { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; }
+.fbrand-icon {
+  width:36px; height:36px; background:var(--amber); border-radius:var(--r);
+  display:flex; align-items:center; justify-content:center; font-size:1rem;
+}
+.fbrand-name { font-family:'Syne', sans-serif; font-weight:800; font-size:1.1rem; color:var(--white); }
+.fbrand-p { font-size:0.8rem; color:rgba(248,246,241,0.4); line-height:1.75; max-width:240px; }
+.fcol h4 { font-size:0.68rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--amber); margin-bottom:1.2rem; }
+.fcol ul { list-style:none; }
+.fcol ul li { margin-bottom:0.65rem; }
+.fcol ul li a { font-size:0.8rem; color:rgba(248,246,241,0.45); text-decoration:none; transition:color 0.2s; }
+.fcol ul li a:hover { color:var(--amber); }
+.socials { display:flex; gap:0.5rem; margin-top:1.5rem; }
+.sb {
+  width:36px; height:36px; background:rgba(248,246,241,0.06);
+  border:1px solid rgba(248,246,241,0.1); border-radius:var(--r);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.9rem; cursor:pointer; transition:all 0.22s; text-decoration:none;
+}
+.sb:hover { background:var(--amber); border-color:var(--amber); }
+.footer-bottom {
+  border-top:1px solid rgba(248,246,241,0.08); padding-top:2rem;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+}
+.footer-bottom p { font-size:0.75rem; color:rgba(248,246,241,0.3); }
+.footer-bottom span { color:var(--amber); }
+.certifs { display:flex; gap:0.5rem; align-items:center; }
+.certif-badge {
+  background:rgba(248,246,241,0.06); border:1px solid rgba(248,246,241,0.1);
+  border-radius:2px; padding:0.2rem 0.55rem;
+  font-size:0.65rem; font-weight:700; color:rgba(248,246,241,0.4); letter-spacing:0.06em;
+}
+
+/* ═══════════════════════════════════════
+   TOAST & SCROLL TOP
+═══════════════════════════════════════ */
+.toast {
+  position:fixed; bottom:2rem; right:2rem; z-index:9999;
+  background:var(--ink); border:1px solid rgba(245,166,35,0.4);
+  border-radius:var(--r); padding:1rem 1.5rem;
+  display:flex; align-items:center; gap:0.8rem;
+  box-shadow:var(--shadow-lg); max-width:320px;
+  transform:translateY(80px); opacity:0; transition:all 0.4s var(--ease);
+}
+.toast.show { transform:translateY(0); opacity:1; }
+.toast-msg { font-size:0.83rem; color:var(--cream); }
+.toast-msg strong { color:var(--amber); }
+#top { position:fixed; bottom:2rem; left:2rem; width:40px; height:40px;
+  background:var(--amber); border:none; border-radius:var(--r); color:var(--ink);
+  font-size:1rem; font-weight:800; cursor:pointer; display:flex; align-items:center;
+  justify-content:center; opacity:0; pointer-events:none; transition:all 0.3s; box-shadow:var(--shadow); }
+#top.vis { opacity:1; pointer-events:all; }
+#top:hover { background:var(--amber-d); transform:translateY(-2px); }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fade-up { animation:fadeUp 0.7s var(--ease) both; }
+.d1 { animation-delay:0.05s; } .d2 { animation-delay:0.12s; }
+.d3 { animation-delay:0.2s; }  .d4 { animation-delay:0.3s; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:1100px) {
+  .hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-left { padding:5rem 5% 3rem; }
+  .hero-right { height:380px; }
+  .pourquoi-layout { grid-template-columns:1fr; gap:3rem; }
+  .contact-layout { grid-template-columns:1fr; gap:2.5rem; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:2rem; }
+  .chiffres-grid { grid-template-columns:repeat(2,1fr); }
+  .port-item:nth-child(1) { grid-column:span 12; height:280px; }
+  .port-item:nth-child(2) { grid-column:span 12; height:240px; }
+  .port-item:nth-child(3),
+  .port-item:nth-child(4),
+  .port-item:nth-child(5) { grid-column:span 4; }
+}
+@media(max-width:760px) {
+  .nav-links { display:none; }
+  .ham { display:flex; }
+  .services-grid { grid-template-columns:1fr !important; }
+  .port-item:nth-child(3),
+  .port-item:nth-child(4),
+  .port-item:nth-child(5) { grid-column:span 12; height:200px; }
+  .chiffres-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:1fr; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .fg-row { grid-template-columns:1fr; }
+  .hero-proof { gap:1.5rem; flex-wrap:wrap; }
+  .pourquoi-img-badge { display:none; }
+  .sec { padding:60px 5%; }
+}
+@media(max-width:480px) {
+  .hero-h1 { font-size:2.4rem; }
+  .chiffres-grid { grid-template-columns:1fr 1fr; }
+  .mat-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav id="nav">
+  <a class="nav-logo" href="#accueil">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 21h18v-2H3v2zM3 7v10l4-2 4 2 4-2 4 2V7l-4 2-4-2-4 2L3 7z"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-main">La Lumière GN</span>
+      <span class="nav-logo-sub">BTP · Guinée</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#pourquoi">À propos</a></li>
+    <li><a href="#materiaux">Matériaux</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-r">
+    <a href="tel:+224600000000" class="btn-outline" style="font-size:0.78rem;padding:0.5rem 1.1rem;">📞 Appeler</a>
+    <a href="#contact" class="btn-cta light">Devis gratuit →</a>
+    <button class="ham" id="ham" onclick="toggleHam()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#services" onclick="closeMob()">Services BTP</a>
+  <a href="#realisations" onclick="closeMob()">Réalisations</a>
+  <a href="#pourquoi" onclick="closeMob()">À propos</a>
+  <a href="#materiaux" onclick="closeMob()">Matériaux</a>
+  <a href="#temoignages" onclick="closeMob()">Avis clients</a>
+  <a href="#contact" onclick="closeMob()">Devis gratuit</a>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="accueil" class="hero">
+  <!-- LEFT: copy -->
+  <div class="hero-left">
+    <div class="hero-tag fade-up">Entreprise BTP — Guinée</div>
+    <h1 class="hero-h1 fade-up d1">
+      Bâtissons<br>votre avenir,
+      <em>pierre par pierre.</em>
+    </h1>
+    <p class="hero-body fade-up d2">
+      La Lumière GN est votre partenaire BTP de confiance en Guinée. Construction, rénovation, génie civil, électricité et bien plus — nous réalisons vos projets avec rigueur et excellence.
+    </p>
+    <div class="hero-btns fade-up d3">
+      <a href="#services" class="btn-cta light">Nos services →</a>
+      <a href="#realisations" class="btn-outline" style="border-color:rgba(255,255,255,0.3);color:#fff;">Voir nos réalisations</a>
+    </div>
+    <div class="hero-proof fade-up d4">
+      <div>
+        <div class="proof-num">200+</div>
+        <div class="proof-label">Chantiers livrés</div>
+      </div>
+      <div>
+        <div class="proof-num">15ans</div>
+        <div class="proof-label">D'expérience</div>
+      </div>
+      <div>
+        <div class="proof-num">50+</div>
+        <div class="proof-label">Experts BTP</div>
+      </div>
+      <div>
+        <div class="proof-num">100%</div>
+        <div class="proof-label">Guinéens</div>
+      </div>
+    </div>
+  </div>
+  <!-- RIGHT: BTP image mosaic -->
+  <div class="hero-right">
+    <div class="hero-img tall">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Construction bâtiment"/>
+      <div class="hero-img-label">Construction</div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400&q=80" alt="Génie civil"/>
+      <div class="hero-img-label">Génie Civil</div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=400&q=80" alt="Chantier BTP"/>
+      <div class="hero-img-label">Chantier</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TICKER ═══════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item">🏗️ Construction neuve <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🔌 Électricité bâtiment <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🚰 Plomberie sanitaire <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🏠 Rénovation & finition <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🛣️ Génie civil & routes <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🪟 Menuiserie aluminium <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🧱 Fourniture matériaux <span class="ticker-sep"></span></div>
+    <div class="ticker-item">📐 Études & architecture <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🏗️ Construction neuve <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🔌 Électricité bâtiment <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🚰 Plomberie sanitaire <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🏠 Rénovation & finition <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🛣️ Génie civil & routes <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🪟 Menuiserie aluminium <span class="ticker-sep"></span></div>
+    <div class="ticker-item">🧱 Fourniture matériaux <span class="ticker-sep"></span></div>
+    <div class="ticker-item">📐 Études & architecture <span class="ticker-sep"></span></div>
+  </div>
+</div>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section id="services" class="sec">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Domaines d'expertise</div>
+      <h2 class="sec-title">Nos services BTP</h2>
+      <p class="sec-sub">De la conception à la livraison, La Lumière GN couvre tous les corps de métier du bâtiment et des travaux publics en Guinée.</p>
+    </div>
+    <a href="#contact" class="btn-cta">Demander un devis →</a>
+  </div>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<!-- ═══════ RÉALISATIONS ═══════ -->
+<section id="realisations" class="sec sec-alt">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Portfolio</div>
+      <h2 class="sec-title">Nos réalisations</h2>
+      <p class="sec-sub">Des projets concrets livrés avec soin en Guinée — bâtiments résidentiels, commerciaux et ouvrages de génie civil.</p>
+    </div>
+    <a href="#contact" class="btn-cta">Voir plus →</a>
+  </div>
+  <div class="portfolio-grid">
+    <div class="port-item">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80" alt="Immeuble résidentiel"/>
+      <div class="port-overlay">
+        <div class="port-cat">Construction résidentielle</div>
+        <div class="port-title">Immeuble R+4 — Conakry</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" alt="Bâtiment commercial"/>
+      <div class="port-overlay">
+        <div class="port-cat">Commerce</div>
+        <div class="port-title">Centre commercial — Kaloum</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=500&q=80" alt="Route"/>
+      <div class="port-overlay">
+        <div class="port-cat">Génie civil</div>
+        <div class="port-title">Route bitumée — Kindia</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Rénovation"/>
+      <div class="port-overlay">
+        <div class="port-cat">Rénovation</div>
+        <div class="port-title">École rénovée — Labé</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <img src="https://images.unsplash.com/photo-1564182842519-8a3b2af3e228?w=500&q=80" alt="Villa"/>
+      <div class="port-overlay">
+        <div class="port-cat">Villa résidentielle</div>
+        <div class="port-title">Villa moderne — Matam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CHIFFRES ═══════ -->
+<section id="chiffres" class="sec sec-dark">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow light">En chiffres</div>
+      <h2 class="sec-title light">La Lumière GN en quelques chiffres</h2>
+    </div>
+  </div>
+  <div class="chiffres-grid">
+    <div class="chiffre-card">
+      <div class="chiffre-num" id="cnt1">0</div>
+      <div class="chiffre-label">Chantiers livrés avec succès</div>
+    </div>
+    <div class="chiffre-card">
+      <div class="chiffre-num" id="cnt2">0</div>
+      <div class="chiffre-label">Années d'expérience en Guinée</div>
+    </div>
+    <div class="chiffre-card">
+      <div class="chiffre-num" id="cnt3">0</div>
+      <div class="chiffre-label">Professionnels BTP certifiés</div>
+    </div>
+    <div class="chiffre-card">
+      <div class="chiffre-num" id="cnt4">0</div>
+      <div class="chiffre-label">Préfectures desservies en Guinée</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ POURQUOI NOUS ═══════ -->
+<section id="pourquoi" class="sec">
+  <div class="pourquoi-layout">
+    <div class="pourquoi-img-col">
+      <div class="pourquoi-img-main">
+        <img src="https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?w=700&q=80" alt="Équipe La Lumière GN"/>
+      </div>
+      <div class="pourquoi-img-badge">
+        <div class="pourquoi-img-badge-num">15+</div>
+        <div class="pourquoi-img-badge-txt">Années d'excellence</div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Notre différence</div>
+      <h2 class="sec-title">Pourquoi choisir La Lumière GN ?</h2>
+      <p class="sec-sub" style="margin-bottom:0">Nous ne construisons pas seulement des bâtiments — nous bâtissons la Guinée de demain avec des normes internationales et un ancrage profondément local.</p>
+      <div class="avantages">
+        <div class="avantage">
+          <div class="avantage-icon">🏆</div>
+          <div>
+            <div class="avantage-title">Expertise certifiée</div>
+            <div class="avantage-text">Ingénieurs et techniciens diplômés, équipements modernes et méthodes conformes aux normes BTP internationales.</div>
+          </div>
+        </div>
+        <div class="avantage">
+          <div class="avantage-icon">📋</div>
+          <div>
+            <div class="avantage-title">Études & suivi de chantier</div>
+            <div class="avantage-text">Plans d'exécution, suivi rigoureux, rapports d'avancement réguliers. Vous êtes informé à chaque étape.</div>
+          </div>
+        </div>
+        <div class="avantage">
+          <div class="avantage-icon">⏱️</div>
+          <div>
+            <div class="avantage-title">Respect des délais</div>
+            <div class="avantage-text">98% de nos projets livrés dans les délais contractuels. Notre réputation repose sur notre fiabilité.</div>
+          </div>
+        </div>
+        <div class="avantage">
+          <div class="avantage-icon">🤝</div>
+          <div>
+            <div class="avantage-title">Ancrage local guinéen</div>
+            <div class="avantage-text">Équipe 100% guinéenne, connaissance du terrain, des réglementations locales et des fournisseurs de confiance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MATÉRIAUX ═══════ -->
+<section id="materiaux" class="sec sec-dark">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow light">Fournitures & matériaux</div>
+      <h2 class="sec-title light">Matériaux de construction</h2>
+      <p class="sec-sub light">Nous fournissons et approvisionnons tous les matériaux nécessaires à vos chantiers, directement depuis nos entrepôts en Guinée.</p>
+    </div>
+    <a href="#contact" class="btn-cta light">Commander →</a>
+  </div>
+  <div class="mat-grid" id="matGrid"></div>
+</section>
+
+<!-- ═══════ TÉMOIGNAGES ═══════ -->
+<section id="temoignages" class="sec sec-alt">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Satisfaction client</div>
+      <h2 class="sec-title">Ce que disent nos clients</h2>
+    </div>
+  </div>
+  <div class="temo-grid" id="temoGrid"></div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact" class="sec">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Parlons de votre projet</div>
+      <h2 class="sec-title">Demandez votre devis gratuit</h2>
+      <p class="sec-sub">Décrivez votre projet BTP et notre équipe vous répond sous 24h avec une estimation complète.</p>
+    </div>
+  </div>
+  <div class="contact-layout">
+    <div>
+      <div class="cinfo-title">Prenez contact avec nos experts</div>
+      <p class="cinfo-body">Que ce soit pour une construction neuve, une rénovation ou un besoin en matériaux, notre équipe est disponible pour vous accompagner partout en Guinée.</p>
+      <div class="citem">
+        <div class="citem-icon">📍</div>
+        <div>
+          <div class="citem-label">Siège social</div>
+          <div class="citem-val">Conakry, République de Guinée</div>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="citem-icon">📞</div>
+        <div>
+          <div class="citem-label">Téléphone / WhatsApp</div>
+          <div class="citem-val">+224 6XX XXX XXX</div>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="citem-icon">✉️</div>
+        <div>
+          <div class="citem-label">Email</div>
+          <div class="citem-val">contact@lalumiere-gn.com</div>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="citem-icon">⏰</div>
+        <div>
+          <div class="citem-label">Horaires bureau</div>
+          <div class="citem-val">Lundi – Samedi : 7h30 – 18h00</div>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="citem-icon">🗺️</div>
+        <div>
+          <div class="citem-label">Zones d'intervention</div>
+          <div class="citem-val">Toute la Guinée — Conakry, Labé, Kankan, N'Zérékoré, Kindia, Mamou…</div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+        <span style="font-size:0.72rem;font-weight:600;color:var(--stone);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;width:100%">Retrouvez-nous</span>
+        <a class="sb" href="#" style="width:auto;padding:0 1rem;gap:0.4rem;border-radius:2px;font-size:0.75rem;font-weight:600;color:var(--ink);border:1.5px solid var(--border);background:var(--white)">📘 Facebook</a>
+        <a class="sb" href="#" style="width:auto;padding:0 1rem;gap:0.4rem;border-radius:2px;font-size:0.75rem;font-weight:600;color:var(--ink);border:1.5px solid var(--border);background:var(--white)">💬 WhatsApp</a>
+        <a class="sb" href="#" style="width:auto;padding:0 1rem;gap:0.4rem;border-radius:2px;font-size:0.75rem;font-weight:600;color:var(--ink);border:1.5px solid var(--border);background:var(--white)">📸 Instagram</a>
+      </div>
+    </div>
+    <div class="cform">
+      <div style="margin-bottom:1.8rem">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:0.3rem">Formulaire de devis</div>
+        <div style="font-size:0.8rem;color:var(--stone)">Réponse garantie sous 24h ouvrées</div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Ex: Mamadou"/></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Ex: Bah"/></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Téléphone</label><input type="text" placeholder="+224 6XX XXX XXX"/></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com"/></div>
+      </div>
+      <div class="fg">
+        <label>Type de projet</label>
+        <select>
+          <option value="">-- Choisissez --</option>
+          <option>Construction neuve (maison / villa)</option>
+          <option>Immeuble résidentiel</option>
+          <option>Bâtiment commercial / bureau</option>
+          <option>Rénovation & réhabilitation</option>
+          <option>Génie civil & VRD</option>
+          <option>Installation électrique</option>
+          <option>Plomberie & sanitaire</option>
+          <option>Menuiserie aluminium / PVC</option>
+          <option>Fourniture de matériaux</option>
+          <option>Autre (préciser ci-dessous)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Ville / Localisation du chantier</label>
+        <select>
+          <option>Conakry</option><option>Labé</option><option>Kankan</option>
+          <option>N'Zérékoré</option><option>Kindia</option><option>Mamou</option>
+          <option>Boké</option><option>Faranah</option><option>Coyah</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Budget estimé (optionnel)</label>
+        <select>
+          <option>Moins de 50 millions GNF</option>
+          <option>50 – 150 millions GNF</option>
+          <option>150 – 500 millions GNF</option>
+          <option>Plus de 500 millions GNF</option>
+          <option>À évaluer avec vous</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Description du projet</label>
+        <textarea placeholder="Décrivez votre projet : superficie, nombre d'étages, spécifications, délais souhaités…"></textarea>
+      </div>
+      <button class="btn-cta light" style="width:100%;justify-content:center;padding:0.9rem" onclick="submitForm()">
+        Envoyer ma demande de devis 📐
+      </button>
+      <p style="font-size:0.72rem;color:var(--stone);text-align:center;margin-top:1rem">Devis 100% gratuit et sans engagement</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="fbrand-logo">
+        <div class="fbrand-icon">🏗️</div>
+        <span class="fbrand-name">La Lumière GN</span>
+      </div>
+      <p class="fbrand-p">Votre entreprise BTP de référence en Guinée. Construction, rénovation, génie civil — nous bâtissons votre avenir.</p>
+      <div class="socials" style="margin-top:1.2rem">
+        <a class="sb" href="#" title="Facebook">📘</a>
+        <a class="sb" href="#" title="WhatsApp">💬</a>
+        <a class="sb" href="#" title="Instagram">📸</a>
+        <a class="sb" href="#" title="LinkedIn">💼</a>
+        <a class="sb" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Construction neuve</a></li>
+        <li><a href="#services">Rénovation</a></li>
+        <li><a href="#services">Génie civil</a></li>
+        <li><a href="#services">Électricité</a></li>
+        <li><a href="#services">Plomberie</a></li>
+        <li><a href="#services">Menuiserie</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Entreprise</h4>
+      <ul>
+        <li><a href="#pourquoi">À propos</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#temoignages">Avis clients</a></li>
+        <li><a href="#chiffres">Chiffres clés</a></li>
+        <li><a href="#contact">Carrières</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Devis gratuit</a></li>
+        <li><a href="tel:+224600000000">+224 6XX XXX XXX</a></li>
+        <li><a href="mailto:contact@lalumiere-gn.com">contact@lalumiere-gn.com</a></li>
+        <li><a href="#contact">Conakry, Guinée</a></li>
+        <li><a href="#contact">Zones d'intervention</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>La Lumière GN</span>. Tous droits réservés. Conakry, République de Guinée.</p>
+    <div class="certifs">
+      <span class="certif-badge">CCIG</span>
+      <span class="certif-badge">Agrément BTP</span>
+      <span class="certif-badge">ISO 9001</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST & SCROLL TOP -->
+<div class="toast" id="toast">
+  <span>🏗️</span>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ── SERVICES DATA ── */
+const services = [
+  { icon:'🏗️', img:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=75', name:'Construction Neuve', desc:'Maisons, villas, immeubles résidentiels et commerciaux construits selon les normes BTP.' },
+  { icon:'🔨', img:'https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=500&q=75', name:'Rénovation & Réhabilitation', desc:'Réfection complète, extension et modernisation de bâtiments existants.' },
+  { icon:'🛣️', img:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=500&q=75', name:'Génie Civil & VRD', desc:'Routes, ponts, ouvrages hydrauliques, réseaux eau et assainissement.' },
+  { icon:'🔌', img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=75', name:'Électricité & Énergie', desc:'Installations électriques, tableaux de distribution, éclairage, énergie solaire.' },
+  { icon:'🚰', img:'https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=500&q=75', name:'Plomberie & Sanitaire', desc:'Adduction d'eau, canalisations, salles de bain, fosses septiques et réseaux EU/EV.' },
+  { icon:'🪟', img:'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?w=500&q=75', name:'Menuiserie Alu & PVC', desc:'Portes, fenêtres, façades vitrées, garde-corps et cloisons en aluminium ou PVC.' },
+  { icon:'🎨', img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=500&q=75', name:'Revêtements & Finitions', desc:'Carrelage, peinture, faux plafond, crépissage et enduits décoratifs intérieurs et extérieurs.' },
+  { icon:'📐', img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=500&q=75', name:'Études & Architecture', desc:'Plans d'architecte, études de sol, suivi de chantier, permis de construire.' },
+  { icon:'🏘️', img:'https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?w=500&q=75', name:'Lotissements & Urbanisme', desc:'Viabilisation de terrains, tracé VRD, morcellement et aménagement de cités.' },
+];
+
+/* ── MATÉRIAUX DATA ── */
+const materiaux = [
+  { emoji:'🧱', name:'Briques & Parpaings', desc:'Parpaings creux et pleins, briques cuites, hourdis béton.', tag:'Stock disponible' },
+  { emoji:'⬜', name:'Ciment & Béton', desc:'Ciment Portland CEM I/II, béton prêt à l'emploi, mortier.', tag:'Toutes marques' },
+  { emoji:'🔩', name:'Fer à Béton', desc:'Ronds à béton HA8 à HA32, treillage soudé, profilés acier.', tag:'Norme NF' },
+  { emoji:'🪵', name:'Bois & Charpente', desc:'Bois de coffrage, chevrons, bois traité pour charpente.', tag:'Import & local' },
+  { emoji:'🪟', name:'Aluminium & Vitrage', desc:'Profilés alu anodisé, vitres simples et doubles, polycarbonate.', tag:'Sur commande' },
+  { emoji:'🎨', name:'Peintures & Enduits', desc:'Peinture bâtiment intérieure/extérieure, enduits de façade.', tag:'Toutes couleurs' },
+  { emoji:'🪣', name:'Carrelage & Revêtements', desc:'Carrelage sol et mur, faïence, grès cérame, anti-dérapant.', tag:'Grand choix' },
+  { emoji:'💧', name:'Tuyauterie & Raccords', desc:'PVC, PPR, PE, acier galvanisé, robinetterie et raccords.', tag:'Stock permanent' },
+  { emoji:'💡', name:'Câbles & Matériel Élec.', desc:'Câbles électriques, tableaux, disjoncteurs, prises et interrupteurs.', tag:'Homologué' },
+  { emoji:'🏗️', name:'Échafaudage & Coffrage', desc:'Location et vente de matériel de coffrage et d'échafaudage.', tag:'Location/Vente' },
+];
+
+/* ── TÉMOIGNAGES DATA ── */
+const temoignages = [
+  { stars:5, text:'La Lumière GN a construit ma villa à Matam. Travail propre, délais respectés et équipe très professionnelle. Mon rêve de maison est devenu réalité grâce à eux.', name:'Mamadou Condé', role:'Entrepreneur', service:'Construction villa' },
+  { stars:5, text:'Nous avons confié la rénovation de notre bureau à La Lumière GN. Résultat impeccable : électricité, plomberie, peinture — tout a été refait avec soin. Je recommande !', name:'Fatoumata Diallo', role:'Directrice d'agence', service:'Rénovation bureaux' },
+  { stars:5, text:'Pour notre école à Labé, La Lumière GN a réalisé les travaux dans les délais malgré les contraintes. Leur équipe sur place était compétente et très organisée.', name:'Dr. Ibrahim Sow', role:'Chef de projet ONG', service:'Construction école' },
+  { stars:4, text:'Très satisfait de la fourniture de matériaux. Prix compétitifs, qualité vérifiée et livraison rapide sur le chantier à Kindia. On continue à travailler avec eux.', name:'Sekou Barry', role:'Entrepreneur BTP', service:'Fourniture matériaux' },
+];
+
+/* ── RENDER SERVICES ── */
+document.getElementById('servicesGrid').className = 'services-grid';
+document.getElementById('servicesGrid').innerHTML = services.map(s => `
+  <div class="srv-card">
+    <div class="srv-card-img">
+      <img src="${s.img}" alt="${s.name}" loading="lazy"/>
+    </div>
+    <div class="srv-icon-wrap">${s.icon}</div>
+    <div class="srv-name">${s.name}</div>
+    <div class="srv-desc">${s.desc}</div>
+    <div class="srv-arrow">Demander un devis →</div>
+  </div>
+`).join('');
+
+/* ── RENDER MATÉRIAUX ── */
+document.getElementById('matGrid').innerHTML = materiaux.map(m => `
+  <div class="mat-card">
+    <span class="mat-emoji">${m.emoji}</span>
+    <div class="mat-name">${m.name}</div>
+    <div class="mat-desc">${m.desc}</div>
+    <span class="mat-tag">${m.tag}</span>
+  </div>
+`).join('');
+
+/* ── RENDER TEMOIGNAGES ── */
+document.getElementById('temoGrid').innerHTML = temoignages.map(t => `
+  <div class="temo-card">
+    <div class="temo-stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+    <div class="temo-text">"${t.text}"</div>
+    <div class="temo-author">
+      <div class="temo-avatar">👷🏿</div>
+      <div>
+        <div class="temo-name">${t.name}</div>
+        <div class="temo-role">${t.role}</div>
+        <span class="temo-service">🏗️ ${t.service}</span>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+/* ── COUNTER ANIMATION ── */
+const counters = [
+  { id:'cnt1', target:200, suffix:'+' },
+  { id:'cnt2', target:15,  suffix:'ans' },
+  { id:'cnt3', target:50,  suffix:'+' },
+  { id:'cnt4', target:33,  suffix:'' },
+];
+let counted = false;
+function animateCounters() {
+  if (counted) return;
+  const sec = document.getElementById('chiffres');
+  const r = sec.getBoundingClientRect();
+  if (r.top < window.innerHeight * 0.85) {
+    counted = true;
+    counters.forEach(c => {
+      const el = document.getElementById(c.id);
+      let cur = 0;
+      const step = Math.ceil(c.target / 60);
+      const iv = setInterval(() => {
+        cur = Math.min(cur + step, c.target);
+        el.textContent = cur + c.suffix;
+        if (cur >= c.target) clearInterval(iv);
+      }, 25);
+    });
+  }
+}
+window.addEventListener('scroll', animateCounters);
+animateCounters();
+
+/* ── TOAST ── */
+let tt;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toastMsg').innerHTML = msg;
+  el.classList.add('show');
+  clearTimeout(tt);
+  tt = setTimeout(() => el.classList.remove('show'), 3500);
+}
+function submitForm() {
+  showToast('✅ <strong>Devis reçu !</strong> Notre équipe vous contacte sous 24h.');
+}
+
+/* ── SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 40);
+  document.getElementById('top').classList.toggle('vis', scrollY > 500);
+});
+
+/* ── MOBILE MENU ── */
+function toggleHam() {
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+function closeMob() {
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('mobMenu').classList.remove('open');
+}
+</script>
+</body>
+</html>
